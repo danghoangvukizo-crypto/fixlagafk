@@ -1,0 +1,74 @@
+-- ⚡ MinhHub - Xóa toàn bộ hình ảnh (FPS Buff Max)
+-- Made by MinhXhub
+
+local CoreGui = game:GetService("CoreGui")
+
+-- Tạo GUI
+local ScreenGui = Instance.new("ScreenGui", CoreGui)
+ScreenGui.Name = "MinhHub_NoImage"
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Size = UDim2.new(0, 220, 0, 100)
+MainFrame.Position = UDim2.new(0.1, 0, 0.2, 0)
+MainFrame.BackgroundColor3 = Color3.fromRGB(25,25,25)
+MainFrame.Parent = ScreenGui
+MainFrame.Active = true
+MainFrame.Draggable = true
+Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0,12)
+
+-- Tiêu đề
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, 0, 0, 25)
+Title.BackgroundTransparency = 1
+Title.Text = "🖼️ MinhHub No Image"
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 18
+Title.TextColor3 = Color3.fromRGB(0,200,255)
+Title.Parent = MainFrame
+
+-- Nút xóa hình ảnh
+local Btn = Instance.new("TextButton")
+Btn.Size = UDim2.new(1, -20, 0, 40)
+Btn.Position = UDim2.new(0, 10, 0, 40)
+Btn.Text = "🗑️ Xóa toàn bộ hình ảnh"
+Btn.BackgroundColor3 = Color3.fromRGB(170, 0, 0)
+Btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+Btn.TextScaled = true
+Btn.Parent = MainFrame
+Instance.new("UICorner", Btn).CornerRadius = UDim.new(0, 10)
+
+-- Hàm xóa toàn bộ hình ảnh
+local function RemoveImages()
+    local removed = 0
+
+    -- Workspace
+    for _, obj in pairs(workspace:GetDescendants()) do
+        if obj:IsA("Decal") or obj:IsA("Texture") then
+            obj:Destroy()
+            removed += 1
+        elseif obj:IsA("MeshPart") then
+            obj.TextureID = ""
+            removed += 1
+        end
+    end
+
+    -- GUI
+    for _, obj in pairs(CoreGui:GetDescendants()) do
+        if obj:IsA("ImageLabel") or obj:IsA("ImageButton") or obj:IsA("UIGradient") then
+            obj:Destroy()
+            removed += 1
+        end
+    end
+
+    print("✅ Đã xóa "..removed.." hình ảnh để buff FPS")
+end
+
+-- Khi bấm nút
+Btn.MouseButton1Click:Connect(function()
+    RemoveImages()
+    Btn.Text = "✅ Hình ảnh đã xóa"
+    Btn.BackgroundColor3 = Color3.fromRGB(0,170,0)
+    wait(2)
+    Btn.Text = "🗑️ Xóa toàn bộ hình ảnh"
+    Btn.BackgroundColor3 = Color3.fromRGB(170,0,0)
+end)
